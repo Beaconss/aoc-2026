@@ -7,14 +7,13 @@ const Id = struct {
 
 pub fn main(init: std.process.Init) !void {
     const io = init.io;
-
     const start = std.Io.Timestamp.now(io, .awake);
 
     var input: std.ArrayList(u32) = .empty;
     defer input.deinit(init.gpa);
 
-    const file_embed = @embedFile("input");
-    var token = std.mem.tokenizeSequence(u8, file_embed, "\n");
+    const file = @embedFile("input_1");
+    var token = std.mem.tokenizeSequence(u8, file, "\n");
     _ = token.next();
     while (token.next()) |line| {
         try input.append(init.gpa, try std.fmt.parseInt(u32, line, 10));
@@ -59,7 +58,7 @@ pub fn main(init: std.process.Init) !void {
     const result_least_common: u64 = least_common_ids[0].value * least_common_ids[1].value * least_common_ids[2].value;
 
     const end = std.Io.Timestamp.now(io, .awake);
-    std.debug.print("nanoseconds taken: {any}\n", .{end.toNanoseconds() - start.toNanoseconds()});
+    std.debug.print("nanoseconds taken for both parts: {any}\n", .{end.toNanoseconds() - start.toNanoseconds()});
 
     std.debug.print("most common ids: {d}, {d}, {d}, seen: {d}, {d}, {d}\nresult: {d}\n", .{ most_common_ids[0].value, most_common_ids[1].value, most_common_ids[2].value, most_common_ids[0].seen_count, most_common_ids[1].seen_count, most_common_ids[2].seen_count, result_most_common });
     std.debug.print("least common ids: {d}, {d}, {d}, seen: {d}, {d}, {d}\nresult: {d}\n", .{ least_common_ids[0].value, least_common_ids[1].value, least_common_ids[2].value, least_common_ids[0].seen_count, least_common_ids[1].seen_count, least_common_ids[2].seen_count, result_least_common });
