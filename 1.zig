@@ -36,7 +36,7 @@ pub fn main(init: std.process.Init) !void {
             update_most_common: {
                 if (most_common_ids[i].seen_count < seen_id.value_ptr.*) {
                     for (0..3) |j| {
-                        if (i != j and (seen_id.key_ptr.* == most_common_ids[j].value or most_common_ids[j].seen_count < most_common_ids[i].seen_count)) break :update_most_common;
+                        if (seen_id.key_ptr.* == most_common_ids[j].value or most_common_ids[j].seen_count < most_common_ids[i].seen_count) break :update_most_common;
                     }
                     most_common_ids[i].value = seen_id.key_ptr.*;
                     most_common_ids[i].seen_count = seen_id.value_ptr.*;
@@ -46,7 +46,7 @@ pub fn main(init: std.process.Init) !void {
             update_least_common: {
                 if (least_common_ids[i].seen_count > seen_id.value_ptr.*) {
                     for (0..3) |j| {
-                        if (i != j and (seen_id.key_ptr.* == least_common_ids[j].value or least_common_ids[j].seen_count > least_common_ids[i].seen_count)) break :update_least_common;
+                        if (seen_id.key_ptr.* == least_common_ids[j].value or least_common_ids[j].seen_count > least_common_ids[i].seen_count) break :update_least_common;
                     }
                     least_common_ids[i].value = seen_id.key_ptr.*;
                     least_common_ids[i].seen_count = seen_id.value_ptr.*;
