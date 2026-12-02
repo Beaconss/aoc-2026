@@ -21,14 +21,14 @@ pub fn main(init: std.process.Init) !void {
 
     var seen_ids: std.AutoHashMap(u32, u32) = .init(init.gpa); //key = id.value, value = id.seen_count
     defer seen_ids.deinit();
-    var most_common_ids: [3]Id = @splat(.{});
-    var least_common_ids: [3]Id = @splat(.{ .seen_count = std.math.maxInt(u32) });
     for (input.items) |id| {
         const seen_id = try seen_ids.getOrPut(id);
         if (!seen_id.found_existing) seen_id.value_ptr.* = 0;
         seen_id.value_ptr.* += 1;
     }
 
+    var most_common_ids: [3]Id = @splat(.{});
+    var least_common_ids: [3]Id = @splat(.{ .seen_count = std.math.maxInt(u32) });
     var seen_ids_iterator = seen_ids.iterator();
     while (seen_ids_iterator.next()) |seen_id| {
         for (0..3) |i| {
@@ -41,7 +41,6 @@ pub fn main(init: std.process.Init) !void {
                     most_common_ids[i].seen_count = seen_id.value_ptr.*;
                 }
             }
-
             update_least_common: {
                 if (least_common_ids[i].seen_count > seen_id.value_ptr.*) {
                     for (0..3) |j| {
