@@ -19,10 +19,10 @@ pub fn main(init: std.process.Init) !void {
         try input.append(init.gpa, try std.fmt.parseInt(u32, line, 10));
     }
 
-    var seen_ids: std.AutoHashMap(u32, u32) = .init(init.gpa); //key = id.value, value = id.seen_count
-    defer seen_ids.deinit();
+    var seen_ids: std.AutoHashMapUnmanaged(u32, u32) = .empty; //key = id.value, value = id.seen_count
+    defer seen_ids.deinit(init.gpa);
     for (input.items) |id| {
-        const seen_id = try seen_ids.getOrPut(id);
+        const seen_id = try seen_ids.getOrPut(init.gpa, id);
         if (!seen_id.found_existing) seen_id.value_ptr.* = 0;
         seen_id.value_ptr.* += 1;
     }

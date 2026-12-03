@@ -26,20 +26,15 @@ pub fn main(init: std.process.Init) !void {
     }
 
     const max_distance = blk: {
-        var distance_travelled: u64 = 0;
+        var distance_travelled: u64 = waypoints_num['r'] * 6;
         var jump_modifier: u8 = 1;
-        for ("vbgyor") |waypoint| {
+        for ("vbgyo") |waypoint| {
             if (waypoints_num[waypoint] == 0) {
                 jump_modifier += 1;
                 continue;
             }
-
-            if (waypoint == 'r') {
-                distance_travelled += waypoints_num[waypoint] * 6;
-            } else {
-                distance_travelled += (waypoints_num[waypoint] - 1) * 6 + (6 - jump_modifier);
-                jump_modifier = 1;
-            }
+            distance_travelled += (waypoints_num[waypoint] - 1) * 6 + (6 - jump_modifier);
+            jump_modifier = 1;
         }
         break :blk distance_travelled;
     };
