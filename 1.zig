@@ -11,7 +11,6 @@ pub fn main(init: std.process.Init) !void {
 
     var input: std.ArrayList(u32) = .empty;
     defer input.deinit(init.gpa);
-
     const file = @embedFile("input_1");
     var token = std.mem.tokenizeSequence(u8, file, "\n");
     while (token.next()) |line| {

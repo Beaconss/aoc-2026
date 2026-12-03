@@ -7,7 +7,7 @@ pub fn main(init: std.process.Init) !void {
     const file = @embedFile("input_2");
     var waypoints_values: [0xFF]u8 = undefined;
     var waypoints_num: [0xFF]u16 = undefined;
-    for ("roygbv", 0..6) |waypoint, i| {
+    for ("roygbv", 0..) |waypoint, i| {
         waypoints_values[waypoint] = @intCast(i);
         waypoints_num[waypoint] = 0;
     }
