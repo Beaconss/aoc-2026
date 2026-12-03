@@ -14,7 +14,6 @@ pub fn main(init: std.process.Init) !void {
 
     const file = @embedFile("input_1");
     var token = std.mem.tokenizeSequence(u8, file, "\n");
-    _ = token.next();
     while (token.next()) |line| {
         try input.append(init.gpa, try std.fmt.parseInt(u32, line, 10));
     }
