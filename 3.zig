@@ -44,6 +44,7 @@ fn part2(io: std.Io) void {
             y += 1;
             x = 1;
         }) {
+            if (@as(i32, @intCast(start_x)) - @as(i32, @intCast(y)) < 0) break;
             while (start_x + x < (width - 1)) : (x += 1) {
                 if (tree_idx.? + x + (y * width) + (x * width) >= input.len) break;
                 if (input[tree_idx.? + x + (y * width)] != tree) continue;
@@ -52,14 +53,13 @@ fn part2(io: std.Io) void {
                     unaligned_square_count += 1;
                 }
             }
-            if (@as(i32, @intCast(start_x)) - @as(i32, @intCast(y)) < 0) break;
         }
     }
 
     const end = std.Io.Timestamp.now(io, .awake);
     std.debug.print("nanoseconds taken for part 2: {any}\n", .{end.toNanoseconds() - start.toNanoseconds()});
 
-    std.debug.print("unaligned square count count: {d}\n", .{unaligned_square_count});
+    std.debug.print("aligned and unaligned square count: {d}\n", .{unaligned_square_count});
 }
 
 pub fn main(init: std.process.Init) !void {

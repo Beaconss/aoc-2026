@@ -14,7 +14,7 @@ pub fn main(init: std.process.Init) !void {
 
     var current_waypoint: u8 = 'r';
     var distance: u64 = 0;
-    for (0..file.len - 2) |i| {
+    for (0..file.len - 1) |i| {
         const next_waypoint = file[i];
         waypoints_num[next_waypoint] += 1;
         if (waypoints_values[next_waypoint] > waypoints_values[current_waypoint]) {
